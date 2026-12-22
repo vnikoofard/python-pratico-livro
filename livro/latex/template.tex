@@ -1,0 +1,194 @@
+%% Modelo LaTeX do livro "Python Prático" (XeLaTeX).
+%% Variáveis do MyST: doc.title, IMPORTS, CONTENT (entre colchetes e hífens).
+\documentclass[11pt,a4paper,openany]{book}
+
+% ---- idioma e fontes -------------------------------------------------------
+\usepackage{fontspec}
+\usepackage[brazil]{babel}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+% DejaVu Sans Mono tem acentos, grau, letras gregas, setas e índices (₀, ⁻¹...)
+\setmonofont{DejaVu Sans Mono}[Scale=MatchLowercase]
+\newfontfamily\fontereserva{DejaVu Serif}[Scale=MatchLowercase]
+\newfontfamily\fontereservasans{DejaVu Sans}[Scale=MatchLowercase]
+
+% Caracteres que a Latin Modern não tem: no texto, vêm da DejaVu Serif; no
+% código, a fonte monoespaçada já os tem.
+\usepackage{newunicodechar}
+\makeatletter
+\newcommand{\fqreserva}[1]{%
+  \edef\fq@familia{\ttdefault}%
+  \ifx\fq@familia\f@family #1\else{\fontereserva #1}\fi}
+\makeatother
+\newcommand{\fqchar}[2]{\newunicodechar{#1}{\fqreserva{\symbol{"#2}}}}
+% grego
+\fqchar{α}{03B1}\fqchar{β}{03B2}\fqchar{γ}{03B3}\fqchar{δ}{03B4}\fqchar{ε}{03B5}
+\fqchar{ζ}{03B6}\fqchar{η}{03B7}\fqchar{θ}{03B8}\fqchar{κ}{03BA}\fqchar{λ}{03BB}
+\fqchar{μ}{03BC}\fqchar{ν}{03BD}\fqchar{ξ}{03BE}\fqchar{π}{03C0}\fqchar{ρ}{03C1}
+\fqchar{σ}{03C3}\fqchar{τ}{03C4}\fqchar{φ}{03C6}\fqchar{χ}{03C7}\fqchar{ψ}{03C8}
+\fqchar{ω}{03C9}\fqchar{Δ}{0394}\fqchar{Σ}{03A3}\fqchar{Φ}{03A6}\fqchar{Ω}{03A9}
+\fqchar{Λ}{039B}\fqchar{Γ}{0393}\fqchar{Θ}{0398}\fqchar{Π}{03A0}
+% índices e expoentes
+\fqchar{₀}{2080}\fqchar{₁}{2081}\fqchar{₂}{2082}\fqchar{₃}{2083}\fqchar{₄}{2084}
+\fqchar{₅}{2085}\fqchar{₆}{2086}\fqchar{₇}{2087}\fqchar{₈}{2088}\fqchar{₉}{2089}
+\fqchar{⁰}{2070}\fqchar{⁴}{2074}\fqchar{⁵}{2075}\fqchar{⁶}{2076}\fqchar{⁷}{2077}
+\fqchar{⁸}{2078}\fqchar{⁹}{2079}\fqchar{⁻}{207B}\fqchar{⁺}{207A}\fqchar{ᵀ}{1D40}
+\fqchar{ₖ}{2096}\fqchar{ₙ}{2099}\fqchar{ᵢ}{1D62}
+% símbolos
+\fqchar{→}{2192}\fqchar{←}{2190}\fqchar{↔}{2194}\fqchar{⇒}{21D2}\fqchar{≈}{2248}
+\fqchar{≤}{2264}\fqchar{≥}{2265}\fqchar{≠}{2260}\fqchar{∞}{221E}\fqchar{∝}{221D}
+\fqchar{∂}{2202}\fqchar{∇}{2207}\fqchar{‖}{2016}\fqchar{−}{2212}\fqchar{√}{221A}
+\fqchar{∑}{2211}\fqchar{∫}{222B}\fqchar{⟂}{27C2}\fqchar{⊥}{22A5}\fqchar{✓}{2713}
+% marcas de certo/errado (a DejaVu Serif não as tem; a Sans tem)
+\newcommand{\fqmarca}[1]{{\fontereservasans\symbol{"#1}}}
+\newunicodechar{✔}{\fqmarca{2714}}\newunicodechar{✘}{\fqmarca{2718}}
+\newunicodechar{✗}{\fqmarca{2717}}\newunicodechar{✅}{\fqmarca{2714}}
+\newunicodechar{❌}{\fqmarca{2718}}
+% graus (Cap. 5) e setas e quadrados (a Latin Modern e a DejaVu Sans Mono não os têm)
+\newunicodechar{℉}{\fqmarca{2109}}\newunicodechar{℃}{\fqmarca{2103}}
+\newunicodechar{⇄}{\fqmarca{21C4}}\newunicodechar{■}{\fqmarca{25A0}}
+
+% O MyST troca as setas do texto (→) por \rightarrow sem entrar em modo
+% matemático; \ensuremath faz funcionar nos dois modos.
+\makeatletter
+\@for\fq@seta:=rightarrow,leftarrow,leftrightarrow,Rightarrow,Leftarrow,Leftrightarrow\do{%
+  \expandafter\let\csname fq@orig@\fq@seta\expandafter\endcsname\csname\fq@seta\endcsname
+  \expandafter\edef\csname\fq@seta\endcsname{\noexpand\ensuremath{\expandafter\noexpand\csname fq@orig@\fq@seta\endcsname}}}
+\makeatother
+
+% ---- página ----------------------------------------------------------------
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,inner=2.5cm,outer=2.2cm,headheight=14pt]{geometry}
+\usepackage[dvipsnames,svgnames,x11names]{xcolor}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,longtable}
+\usepackage{enumitem}
+\usepackage{framed}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{url}
+\usepackage[round,authoryear]{natbib}
+\bibliographystyle{plainnat}
+\addto\captionsbrazil{\renewcommand{\bibname}{Referências}}
+\usepackage[colorlinks=true,linkcolor=fqverde,urlcolor=fqverde,citecolor=fqverde]{hyperref}
+% Figuras centralizadas: o MyST escreve as imagens soltas (saídas das células e
+% imagens sem legenda) como um \includegraphics no início de um parágrafo, sem
+% centralizar. Fora de um float (figure/table, que já tem \centering), toda
+% imagem que começa um parágrafo vira um parágrafo centralizado.
+% Figuras largas (vários painéis lado a lado, largura maior que 2,2 vezes a
+% altura) ocupam a largura toda do texto: com a largura padrão do MyST (70 %)
+% os rótulos ficariam pequenos demais.
+\makeatletter
+\let\fq@includegraphics\includegraphics
+\newsavebox{\fq@caixa}
+\newcommand{\fq@imagem}[2]{%
+  \sbox{\fq@caixa}{\fq@includegraphics{#2}}%
+  \ifdim\wd\fq@caixa>2.2\ht\fq@caixa
+    \fq@includegraphics[width=\linewidth]{#2}%
+  \else \fq@includegraphics[ #1]{#2}%
+  \fi}
+\renewcommand{\includegraphics}[2][]{%
+  \ifvmode
+    \ifdefined\@captype \fq@includegraphics[ #1]{#2}%
+    \else {\centering\fq@imagem{#1}{#2}\par}%
+    \fi
+  \else \fq@includegraphics[ #1]{#2}%
+  \fi}
+\makeatother
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setcounter{secnumdepth}{-1}  % os títulos já trazem a numeração do livro (1., 3.2, ...)
+\setcounter{tocdepth}{0}
+
+% Cores do livro (as da capa, ferramentas/figura_capa.py)
+\definecolor{fqverde}{HTML}{1F3A6E}
+\definecolor{fqcinza}{HTML}{999999}
+\definecolor{fqfundo}{HTML}{F4F6F8}
+
+% Cabeçalho: título do capítulo nas duas páginas, sem caixa alta
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\thepage}
+\fancyhead[RE]{\small\itshape\nouppercase{\leftmark}}
+\fancyhead[LO]{\small\itshape\nouppercase{\leftmark}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{#1}}
+\renewcommand{\sectionmark}[1]{}
+% ---- níveis de título -------------------------------------------------------
+% O MyST escreve as partes do sumário como \section no arquivo principal, e cada
+% capítulo, num arquivo incluído, como \section (fora de uma parte) ou como
+% \subsection (dentro de uma parte); os títulos internos vêm logo abaixo.
+% Aqui o primeiro título de cada arquivo incluído vira \chapter, os seguintes
+% descem um nível de cada vez, e as partes viram \part.
+\makeatletter
+\let\fqLchapter\chapter \let\fqLsection\section \let\fqLsubsection\subsection
+\let\fqLsubsubsection\subsubsection \let\fqLparagraph\paragraph
+\newif\iffq@incluido
+\newcount\fq@base
+\newcount\fq@arquivo
+\AddToHook{include/before}{\global\fq@incluidotrue\global\fq@base=0\global\advance\fq@arquivo by 1\relax}
+\AddToHook{include/after}{\global\fq@incluidofalse}
+\newcommand{\fq@titulo}[2]{%
+  \iffq@incluido
+    \ifnum\fq@base=0 \global\fq@base=#1\relax\fi
+    \ifcase\numexpr#1-\fq@base\relax
+      % o primeiro arquivo é o prefácio; os seguintes são os capítulos 1, 2, ...
+      % e numeram figuras, tabelas e equações como 6.1, 6.2, ...
+      \ifnum\fq@arquivo>1 \refstepcounter{chapter}\fi
+      \fqLchapter{#2}%
+    \or \fqLsection{#2}%
+    \or \fqLsubsection{#2}%
+    \or \fqLsubsubsection{#2}%
+    \else \fqLparagraph{#2}%
+    \fi
+  \else
+    \cleardoublepage\phantomsection\addcontentsline{toc}{part}{#2}\part*{#2}%
+  \fi}
+\renewcommand{\section}{\@ifstar{\fq@titulo{1}}{\fq@titulo{1}}}
+\renewcommand{\subsection}{\@ifstar{\fq@titulo{2}}{\fq@titulo{2}}}
+\renewcommand{\subsubsection}{\@ifstar{\fq@titulo{3}}{\fq@titulo{3}}}
+\renewcommand{\paragraph}{\@ifstar{\fq@titulo{4}}{\fq@titulo{4}}}
+\makeatother
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% ---- código ----------------------------------------------------------------
+% Entrada: realce de sintaxe Python, barra azul à esquerda.
+% Saída: texto cinza-escuro num quadro claro, com o rótulo "saída".
+% As duas quebram linhas longas em vez de sair da página.
+\usepackage[newfloat]{minted}
+\setminted{breaklines=true,breakanywhere=true,fontsize=\small,tabsize=4,
+  breaksymbolleft={\tiny\color{fqcinza}\ensuremath{\hookrightarrow}}}
+\setminted[python]{style=friendly,frame=leftline,framerule=2pt,rulecolor=\color{fqverde},
+  framesep=3mm,xleftmargin=1mm}
+\setminted[text]{fontsize=\footnotesize,frame=lines,framerule=0.4pt,rulecolor=\color{fqcinza},
+  framesep=2mm,xleftmargin=4mm,formatcom=\color{black!75},
+  label={\scriptsize\sffamily\color{fqcinza}saída},labelposition=topline}
+\setminted[ipython3]{style=friendly,frame=leftline,framerule=2pt,rulecolor=\color{fqverde},
+  framesep=3mm,xleftmargin=1mm}
+
+[-IMPORTS-]
+
+\title{[-doc.title-][# if doc.subtitle #]\\[1ex]\large [-doc.subtitle-][# endif #]}
+\author{[# for author in doc.authors #][-author.name-][# if not loop.last #] \and [# endif #][# endfor #]}
+\date{}
+
+% Capa (ferramentas/figura_capa.py gera livro/latex/capa.pdf)
+\usepackage{pdfpages}
+
+\begin{document}
+\frontmatter
+\includepdf[pages=1,fitpaper=false]{capa.pdf}
+% verso da capa em branco, sem cabeçalho nem número
+\thispagestyle{empty}\null\newpage
+\maketitle
+\tableofcontents
+\mainmatter
+
+[-CONTENT-]
+
+[# if doc.bibliography #]
+\backmatter
+\bibliography{[- doc.bibliography | join(", ") -]}
+[# endif #]
+
+\end{document}

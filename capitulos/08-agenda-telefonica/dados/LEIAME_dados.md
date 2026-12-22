@@ -1,0 +1,8 @@
+# Dados do Capítulo 8
+
+| Arquivo | Conteúdo | Origem | Observações |
+|---|---|---|---|
+| `agenda_exemplo.json` | agenda com 5 contatos (`{"nome em minúsculas": "telefone"}`) | **fictícia**, criada para o livro | nomes inventados; telefones com DDD 21 e números claramente fictícios (`90000-000N`, `3000-000N`). Usada na Figura 8.3. |
+| `casos_covid_sp_2020.json` | casos e óbitos de covid-19 no estado de São Paulo, por dia de divulgação, de 30/01/2020 a 20/04/2020 (82 dias); colunas `estado`, `data`, `casosNovos`, `casosAcumulados`, `obitosNovos`, `obitosAcumulados` | Painel Coronavírus do Ministério da Saúde (`covid.saude.gov.br`), arquivo CSV de casos e óbitos por estado, baixado pelo autor das notas de aula em abril de 2020; recortado para SP e convertido para JSON com o Pandas (`DataFrame.to_json()`, formato por colunas). Nas notas, o arquivo se chamava `exercicios/sp_srag.json`; o conteúdo é idêntico. | dados públicos e agregados do governo federal (sem informação pessoal). As chaves internas (`"1558"` a `"1639"`) são os números das linhas do CSV original, em que os estados vinham em ordem de região (SP é o 20º estado: 19 × 82 = 1558). Conferido: os acumulados são exatamente a soma dos novos, e o primeiro caso aparece em 26/02/2020. **Limitações:** são números de **divulgação**, não de data de início dos sintomas nem de data do exame; os atrasos de notificação produzem saltos (por exemplo, 1.672 casos em 15/04 contra 476 em 14/04); o Ministério revisou essas séries depois, e o arquivo é um retrato da versão de abril de 2020. Não use para análises epidemiológicas. |
+
+**Fonte oficial atual:** o painel `covid.saude.gov.br` e o portal de dados abertos do SUS (`opendatasus.saude.gov.br`) publicam as séries históricas revisadas.

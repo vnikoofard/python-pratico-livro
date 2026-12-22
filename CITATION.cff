@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Se usar este material, cite-o como abaixo."
+type: book
+title: "Python Prático: programação por projetos para engenharia e ciências"
+version: "1.0.0"
+authors:
+  - family-names: "Nikoofard"
+    given-names: "Vahid"
+    affiliation: "Departamento de Matemática, Física e Computação, Faculdade de Tecnologia, Universidade do Estado do Rio de Janeiro (UERJ)"
+repository-code: "https://github.com/vnikoofard/python-pratico-livro"
+license: CC-BY-NC-SA-4.0
+keywords:
+  - Python
+  - programação
+  - Tkinter
+  - computação científica
+  - ciência de dados

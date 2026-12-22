@@ -1,0 +1,327 @@
+/* ==========================================================================
+   Estilo do site do livro (tema book-theme do MyST), ligado em myst.yml
+   por site.options.style. Quase tudo aqui é da página inicial (livro/index.md),
+   cujos blocos têm classes "pp-...". A paleta é a da capa (ferramentas/figura_capa.py).
+   ========================================================================== */
+
+:root {
+  --pp-fundo: #14213d;
+  --pp-fundo-2: #1d2d50;
+  --pp-creme: #f3eee4;
+  --pp-creme-2: #faf7f1;
+  --pp-ouro: #f2b632;
+  --pp-ouro-escuro: #9a6f12;
+  --pp-coral: #e8735a;
+  --pp-cinza: #9fb0c8;
+  --pp-texto: #1b2233;
+  --pp-borda: #e2dccb;
+}
+
+/* ---- Página inicial: o conteúdo usa a largura toda ----------------------- */
+.pp-hero,
+.pp-numeros,
+.pp-secao,
+.pp-passos,
+.pp-parte,
+.pp-capitulos,
+.pp-formas {
+  grid-column: page-start / page-end;
+}
+
+/* ---- Hero ----------------------------------------------------------------- */
+.pp-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 3rem;
+  align-items: center;
+  padding: 3.5rem 3rem 3rem;
+  margin: 0 0 0;
+  border-radius: 18px 18px 0 0;
+  color: var(--pp-creme);
+  background:
+    radial-gradient(circle at 85% 10%, rgba(232, 115, 90, 0.16) 0, rgba(232, 115, 90, 0) 45%),
+    radial-gradient(rgba(232, 115, 90, 0.22) 1px, transparent 1.2px) 0 0 / 14px 14px,
+    var(--pp-fundo);
+}
+.pp-hero-texto > p:first-child {
+  /* rótulo acima do título */
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--pp-ouro);
+  margin: 0 0 1.2rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 2px solid var(--pp-ouro);
+  display: inline-block;
+}
+.pp-titulo { margin: 0 0 1.4rem; }
+.pp-titulo p {
+  margin: 0;
+  font-size: clamp(2.6rem, 5.2vw, 4.4rem);
+  line-height: 1.04;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--pp-creme);
+}
+.pp-titulo p + p {
+  color: var(--pp-ouro);
+  font-size: clamp(1.7rem, 3.2vw, 2.7rem);
+  letter-spacing: -0.01em;
+  margin-top: 0.3rem;
+}
+.pp-hero-texto > p {
+  color: var(--pp-creme);
+  font-size: 1.12rem;
+  line-height: 1.6;
+  opacity: 0.95;
+}
+.pp-hero-texto > p em {
+  font-family: Georgia, 'Source Serif 4', serif;
+  font-size: 1.22rem;
+}
+.pp-hero-texto > p:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 1.8rem;
+}
+.pp-hero-texto > p:last-child a {
+  display: inline-block;
+  padding: 0.8rem 1.6rem;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 2px solid rgba(243, 238, 228, 0.55);
+  color: var(--pp-creme);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.pp-hero-texto > p:last-child a[href$="prefacio"] {
+  background: var(--pp-ouro);
+  border-color: var(--pp-ouro);
+  color: var(--pp-fundo);
+}
+.pp-hero-texto > p:last-child a:hover { transform: translateY(-2px); background: rgba(243, 238, 228, 0.1); }
+.pp-hero-texto > p:last-child a[href$="prefacio"]:hover { background: #f7cd6b; }
+.pp-hero-texto > p:last-child .link-icon { display: none; }
+.pp-hero-capa img {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  border-radius: 6px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  transform: perspective(1400px) rotateY(-9deg) rotateX(2deg);
+  transition: transform 0.4s ease;
+}
+.pp-hero-capa img:hover { transform: perspective(1400px) rotateY(0deg); }
+.pp-hero-capa figure,
+.pp-hero-capa p { margin: 0; }
+
+/* ---- Faixa de números ------------------------------------------------------ */
+.pp-numeros {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 1.8rem 2rem;
+  margin: 0 0 3.5rem;
+  background: var(--pp-creme);
+  border-top: 4px solid var(--pp-ouro);
+  border-radius: 0 0 18px 18px;
+  text-align: center;
+}
+.pp-numeros > div p { margin: 0; color: #4a5468; font-size: 0.92rem; line-height: 1.35; }
+.pp-numeros > div p:first-child strong {
+  display: block;
+  font-size: 2.6rem;
+  font-weight: 800;
+  color: var(--pp-fundo);
+  line-height: 1.1;
+}
+
+/* ---- Seções ---------------------------------------------------------------- */
+.pp-secao { margin: 3rem 0 1.2rem; }
+.pp-secao > p:first-child,
+.pp-duas-colunas > div:first-child > p:first-child {
+  /* rótulo da seção */
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--pp-ouro-escuro);
+  margin-bottom: 0.3rem;
+}
+.pp-secao h2 { font-size: 2rem; font-weight: 800; letter-spacing: -0.01em; margin-top: 0.2rem; }
+.pp-duas-colunas {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 3rem;
+}
+.pp-duas-colunas blockquote {
+  border-left: 4px solid var(--pp-ouro);
+  font-family: Georgia, 'Source Serif 4', serif;
+  font-style: italic;
+  font-size: 1.35rem;
+  line-height: 1.5;
+  padding-left: 1.2rem;
+  margin: 0.6rem 0 1.4rem;
+}
+.pp-duas-colunas > div:last-child {
+  background: var(--pp-creme-2);
+  border: 1px solid var(--pp-borda);
+  border-radius: 14px;
+  padding: 0.4rem 1.6rem 1rem;
+}
+.pp-duas-colunas h3 { margin-top: 1.2rem; font-size: 1.15rem; }
+
+/* ---- Os quatro passos ------------------------------------------------------ */
+.pp-passos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.2rem;
+  margin: 1rem 0 1.5rem;
+}
+.pp-passos > div {
+  background: #fff;
+  border: 1px solid var(--pp-borda);
+  border-top: 4px solid var(--pp-ouro);
+  border-radius: 12px;
+  padding: 1.2rem 1.3rem;
+  box-shadow: 0 6px 18px rgba(15, 36, 32, 0.06);
+}
+.pp-passos > div > p:first-child {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--pp-ouro);
+  margin: 0;
+  line-height: 1;
+}
+.pp-passos h3 { margin: 0.6rem 0 0.4rem; font-size: 1.2rem; }
+.pp-passos > div > p { font-size: 0.95rem; }
+.pp-passos > div > p:last-child { color: #4f5a70; font-size: 0.9rem; border-top: 1px dashed var(--pp-borda); padding-top: 0.6rem; }
+
+/* ---- Sumário: partes e cartões dos capítulos ------------------------------- */
+.pp-parte {
+  margin: 2.2rem 0 0.8rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid var(--pp-borda);
+  font-size: 1.05rem;
+  color: #4f5a70;
+}
+.pp-parte strong { color: var(--pp-ouro-escuro); letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.85rem; }
+.pp-capitulos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.1rem;
+}
+.pp-capitulo {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid var(--pp-borda);
+  border-radius: 12px;
+  padding: 1.1rem 1.3rem 1.2rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.pp-capitulo:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(15, 36, 32, 0.1); }
+.pp-capitulo > p:first-child {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--pp-ouro-escuro);
+  margin: 0;
+}
+.pp-capitulo h3 { margin: 0.35rem 0 0.5rem; font-size: 1.12rem; line-height: 1.3; }
+.pp-capitulo h3 a { display: none; }
+.pp-capitulo > p { font-size: 0.93rem; margin: 0 0 0.8rem; color: #383f52; }
+.pp-capitulo > p:last-child { margin-top: auto; margin-bottom: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.pp-capitulo > p:last-child a {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--pp-fundo);
+  color: var(--pp-fundo);
+}
+.pp-capitulo > p:last-child a:first-child { background: var(--pp-fundo); color: var(--pp-creme); }
+.pp-capitulo > p:last-child a:hover { background: var(--pp-ouro); border-color: var(--pp-ouro); color: var(--pp-fundo); }
+
+/* ---- Formas de ler --------------------------------------------------------- */
+.pp-formas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+.pp-formas > div {
+  background: var(--pp-creme-2);
+  border: 1px solid var(--pp-borda);
+  border-radius: 12px;
+  padding: 0.3rem 1.2rem 0.8rem;
+  font-size: 0.93rem;
+}
+.pp-formas h3 { font-size: 1.05rem; margin-top: 0.9rem; }
+
+/* ---- Autor e citação ------------------------------------------------------- */
+.pp-autor img { margin-top: 1rem; border-radius: 12px; width: 100%; max-width: 860px; height: auto; }
+.pp-secao pre { font-size: 0.82rem; }
+.pp-secao pre, .pp-secao pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* ---- Tema escuro ----------------------------------------------------------- */
+html.dark .pp-passos > div,
+html.dark .pp-capitulo { background: #151d30; border-color: #2b3a5a; }
+html.dark .pp-capitulo > p,
+html.dark .pp-passos > div > p:last-child { color: #c4ced8; }
+html.dark .pp-capitulo > p:last-child a { border-color: var(--pp-creme); color: var(--pp-creme); }
+html.dark .pp-capitulo > p:last-child a:first-child { background: var(--pp-creme); color: var(--pp-fundo); }
+html.dark .pp-duas-colunas > div:last-child,
+html.dark .pp-formas > div { background: #151d30; border-color: #2b3a5a; }
+html.dark .pp-parte { border-color: #2b3a5a; color: #c4ced8; }
+
+/* ---- Telas estreitas ------------------------------------------------------- */
+@media (max-width: 1100px) {
+  .pp-passos, .pp-formas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 800px) {
+  .pp-hero { grid-template-columns: 1fr; padding: 2.2rem 1.4rem; gap: 2rem; }
+  .pp-hero-capa img { max-width: 280px; transform: none; }
+  .pp-numeros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pp-duas-colunas, .pp-passos, .pp-formas { grid-template-columns: 1fr; }
+}
+
+/* ---- Cabeçalho do tema no celular: o título longo empurrava os botões
+   para fora da tela; ele passa a quebrar em duas linhas, menor. ---------- */
+@media (max-width: 640px) {
+  .myst-home-link span { font-size: 0.85rem; line-height: 1.15; display: block; max-width: 11rem; }
+}
+
+/* ---- Capítulos: abertura de uma "parte" dentro do capítulo (Capítulo 4) ---- */
+.parte {
+  margin: 2.4rem 0 0.6rem;
+  padding: 0.5rem 0 0.4rem;
+  border-bottom: 2px solid var(--pp-ouro);
+  font-size: 1.3rem;
+  color: var(--pp-fundo);
+}
+html.dark .parte { color: var(--pp-creme); }
+
+/* ---- Capítulos: a saída de um programa (bloco ```text) se distingue do código,
+   com o rótulo "saída", como no PDF (livro/latex/template.tex) ------------- */
+.myst-code-body:has(> code.language-text) {
+  background: #f6f7f9 !important;
+  border-left: 3px solid var(--pp-cinza);
+  position: relative;
+  padding-top: 1.5rem !important;
+}
+.myst-code-body:has(> code.language-text)::before {
+  content: "saída";
+  position: absolute;
+  top: 0.3rem;
+  left: 0.75rem;
+  font: 600 0.7rem/1 system-ui, sans-serif;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #6b778c;
+}
+html.dark .myst-code-body:has(> code.language-text) { background: #1a2236 !important; }
+html.dark .myst-code-body:has(> code.language-text)::before { color: var(--pp-cinza); }

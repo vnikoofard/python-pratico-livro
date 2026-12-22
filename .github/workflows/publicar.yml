@@ -1,0 +1,92 @@
+# Publica o livro (site + PDF) no GitHub Pages a cada push na branch main.
+# O PDF fica em https://vnikoofard.github.io/python-pratico-livro/python-pratico.pdf
+# Requisito (uma vez só): Settings → Pages → Source = "GitHub Actions".
+name: Publicar livro
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  # O site fica em https://vnikoofard.github.io/python-pratico-livro
+  BASE_URL: /${{ github.event.repository.name }}
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  # O PDF é gerado num job separado, em paralelo com o site.
+  pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22.x
+      - name: Instalar LaTeX
+        # Normalmente leva poucos minutos; uma vez travou por mais de 50.
+        timeout-minutes: 20
+        # O runner traz o repositório apt da Microsoft, que às vezes responde 403 e
+        # derruba o apt-get update. O LaTeX vem só do Ubuntu, então ele sai da lista.
+        run: |
+          sudo rm -f /etc/apt/sources.list.d/microsoft*
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends latexmk texlive-xetex \
+            texlive-latex-extra texlive-fonts-recommended texlive-lang-portuguese \
+            texlive-science texlive-plain-generic lmodern fonts-dejavu-core python3-pygments
+      - name: Instalar o Jupyter Book
+        run: pip install "jupyter-book==2.1.7"
+      - name: Construir o PDF
+        run: ferramentas/construir_pdf.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: livro-pdf
+          path: livro/python-pratico.pdf
+          if-no-files-found: error
+
+  publicar:
+    needs: pdf
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/configure-pages@v6
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22.x
+      - name: Instalar dependências
+        # As células que abrem janelas (Tkinter) ou pedem input() têm a marca
+        # skip-execution e não rodam aqui; o resto dos cadernos roda sem tela.
+        run: pip install -r requirements-livro.txt
+      - name: Construir o site (executando os cadernos)
+        run: |
+          python ferramentas/corrigir_myst_tex.py
+          jupyter book build --html --execute
+      - name: Incluir o PDF no site
+        uses: actions/download-artifact@v8
+        with:
+          name: livro-pdf
+          path: _build/html
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: ./_build/html
+      - name: Publicar no GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

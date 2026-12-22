@@ -1,0 +1,140 @@
+# Configuração do livro (Jupyter Book 2 / MyST)
+# Documentação: https://mystmd.org/guide/frontmatter
+version: 1
+project:
+  id: python-pratico
+  title: Python Prático
+  subtitle: Programação por projetos para engenharia e ciências
+  authors:
+    - name: Vahid Nikoofard
+      affiliations:
+        - Departamento de Matemática, Física e Computação, Faculdade de Tecnologia, UERJ
+  github: https://github.com/vnikoofard/python-pratico-livro
+  license:
+    content: CC-BY-NC-SA-4.0
+    code: MIT
+  bibliography:
+    - livro/referencias.bib
+  numbering:
+    headings: false
+    # O texto escreve "Figura", "Tabela" e os parênteses das equações; a
+    # referência traz só o número (no site e no PDF).
+    figure:
+      template: "%s"
+    equation:
+      template: "%s"
+    table:
+      template: "%s"
+  exclude:
+    - interno/**
+    - "**/dados/LEIAME_dados.md"
+    - "**/programas/LEIAME.md"
+    - README.md
+    - LICENSE.md
+    - livro/README.md
+    - .venv/**
+    - .venv-tk/**
+  settings:
+    myst_to_tex:
+      code_style: minted
+  exports:
+    - id: livro-pdf
+      format: pdf
+      # Modelo próprio (livro/latex): capa, português, cores e cabeçalho com o
+      # título do capítulo. O PDF traz o prefácio e os capítulos; os cadernos
+      # ficam só no site.
+      template: livro/latex
+      output: livro/python-pratico.pdf
+      articles:
+        - livro/prefacio.md
+        - capitulos/01-primeiros-passos/capitulo.md
+        - capitulos/02-adivinhar-um-numero/capitulo.md
+        - capitulos/03-funcoes/capitulo.md
+        - capitulos/04-eventos/capitulo.md
+        - capitulos/05-conversor-de-temperatura/capitulo.md
+        - capitulos/06-reino-dos-dragoes/capitulo.md
+        - capitulos/07-sympy/capitulo.md
+        - capitulos/08-agenda-telefonica/capitulo.md
+        - capitulos/09-calculadora/capitulo.md
+        - capitulos/10-arquivos-e-pastas/capitulo.md
+        - capitulos/11-numpy-e-imagens/capitulo.md
+        - capitulos/12-calculo-numerico/capitulo.md
+        - capitulos/13-dados-de-mercado/capitulo.md
+        - capitulos/14-ciencia-de-dados/capitulo.md
+        - capitulos/15-orientacao-a-objetos/capitulo.md
+        - capitulos/16-jogo-da-vida/capitulo.md
+  toc:
+    - file: livro/index.md
+    - file: livro/prefacio.md
+    - title: "Parte I — Primeiros programas: janelas e jogos"
+      children:
+        - file: capitulos/01-primeiros-passos/capitulo.md
+          children:
+            - file: capitulos/01-primeiros-passos/pratica.ipynb
+        - file: capitulos/02-adivinhar-um-numero/capitulo.md
+          children:
+            - file: capitulos/02-adivinhar-um-numero/pratica.ipynb
+        - file: capitulos/03-funcoes/capitulo.md
+          children:
+            - file: capitulos/03-funcoes/pratica.ipynb
+        - file: capitulos/04-eventos/capitulo.md
+          children:
+            - file: capitulos/04-eventos/pratica.ipynb
+        - file: capitulos/05-conversor-de-temperatura/capitulo.md
+          children:
+            - file: capitulos/05-conversor-de-temperatura/pratica.ipynb
+        - file: capitulos/06-reino-dos-dragoes/capitulo.md
+          children:
+            - file: capitulos/06-reino-dos-dragoes/pratica.ipynb
+    - title: "Parte II — Matemática, dados e arquivos"
+      children:
+        - file: capitulos/07-sympy/capitulo.md
+          children:
+            - file: capitulos/07-sympy/pratica.ipynb
+        - file: capitulos/08-agenda-telefonica/capitulo.md
+          children:
+            - file: capitulos/08-agenda-telefonica/pratica.ipynb
+        - file: capitulos/09-calculadora/capitulo.md
+          children:
+            - file: capitulos/09-calculadora/pratica.ipynb
+        - file: capitulos/10-arquivos-e-pastas/capitulo.md
+          children:
+            - file: capitulos/10-arquivos-e-pastas/pratica.ipynb
+    - title: "Parte III — Computação científica"
+      children:
+        - file: capitulos/11-numpy-e-imagens/capitulo.md
+          children:
+            - file: capitulos/11-numpy-e-imagens/pratica.ipynb
+        - file: capitulos/12-calculo-numerico/capitulo.md
+          children:
+            - file: capitulos/12-calculo-numerico/pratica.ipynb
+    - title: "Parte IV — Ciência de dados"
+      children:
+        - file: capitulos/13-dados-de-mercado/capitulo.md
+          children:
+            - file: capitulos/13-dados-de-mercado/pratica.ipynb
+        - file: capitulos/14-ciencia-de-dados/capitulo.md
+          children:
+            - file: capitulos/14-ciencia-de-dados/pratica.ipynb
+    - title: "Parte V — Programas maiores"
+      children:
+        - file: capitulos/15-orientacao-a-objetos/capitulo.md
+          children:
+            - file: capitulos/15-orientacao-a-objetos/pratica.ipynb
+        - file: capitulos/16-jogo-da-vida/capitulo.md
+          children:
+            - file: capitulos/16-jogo-da-vida/pratica.ipynb
+
+site:
+  template: book-theme
+  # Botão no topo de todas as páginas. O PDF é gerado e publicado junto com o
+  # site pelo workflow .github/workflows/publicar.yml.
+  actions:
+    - title: Baixar PDF
+      url: https://vnikoofard.github.io/python-pratico-livro/python-pratico.pdf
+  options:
+    logo_text: Python Prático
+    style: livro/estilo.css
+    favicon: livro/figuras/favicon.png
+    folders: true
+    hide_footer_links: false

@@ -1,0 +1,6 @@
+# Para construir o site e o PDF do livro (além do ambiente dos cadernos):
+#   python -m pip install -r requirements-livro.txt
+-r requirements.txt
+jupyter-book==2.1.7
+ipykernel
+jupyter-server

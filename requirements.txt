@@ -1,0 +1,17 @@
+# Ambiente Python do livro (Capítulos 1 a 16). Para instalar:
+#   python -m pip install -r requirements.txt
+# O Tkinter vem com o Python do python.org (Windows e macOS). No Linux, instale o
+# pacote do sistema: sudo apt install python3-tk (Debian/Ubuntu).
+numpy>=1.26
+pandas>=2.2
+matplotlib>=3.8
+pillow>=10
+# Capítulo 7 (cálculo simbólico)
+sympy>=1.12
+# Capítulo 12 (cálculo numérico e gráficos interativos)
+scipy>=1.11
+plotly>=5.20
+# Capítulo 14 (aprendizado de máquina)
+scikit-learn>=1.4
+pytest>=8
+jupyter>=1.0

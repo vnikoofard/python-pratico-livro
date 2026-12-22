@@ -1,0 +1,23 @@
+# Arquivos gerados (site e PDF do Jupyter Book)
+_build/
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+
+# PDFs gerados (o PDF do livro é publicado no site); a capa vetorial fica no repositório
+*.pdf
+!livro/latex/capa.pdf
+
+# Material interno, fora da versão pública
+interno/
+
+# Arquivos criados ao rodar os cadernos e programas
+capitulos/*/saidas/
+
+# Ambiente
+.venv/
+.venv-tk/
+venv/
+.env
+.DS_Store
+.claude/
