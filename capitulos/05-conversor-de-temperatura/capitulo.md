@@ -486,3 +486,5 @@ Peça ao assistente funções de conversão e de leitura da entrada, mas **escre
 ## Fontes dos dados e das figuras
 
 O capítulo não usa dados externos. As Figuras [%s](#fig-c05-1), [%s](#fig-c05-4), [%s](#fig-c05-5) e [%s](#fig-c05-6) são capturas reais das janelas do programa `programas/conversor.py`, feitas com `ferramentas/captura_tk.py`; a aparência das janelas depende do sistema operacional e do gerenciador de janelas. As Figuras [%s](#fig-c05-2) e [%s](#fig-c05-3) foram desenhadas com Matplotlib a partir do esboço e da fórmula ([%s](#eq-c05-conversao)). Todas podem ser regeneradas com `gerar_figuras.py` (o cabeçalho do arquivo traz o comando, que usa uma tela virtual).
+
+A ideia do conversor de temperatura vem do tutorial de @amos2024 no Real Python; o texto e o código foram reescritos para este livro.

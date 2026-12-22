@@ -548,3 +548,5 @@ Assistentes de programação (chatbots e editores com sugestões automáticas) e
 ## Fontes dos dados e das figuras
 
 Este capítulo não usa dados externos. A Figura [%s](#fig-c01-1) é um diagrama desenhado com Matplotlib; as Figuras [%s](#fig-c01-2) a [%s](#fig-c01-8) são capturas reais das janelas Tkinter montadas com o código do texto, feitas no Linux (Tk 8.6) numa tela virtual; a barra de título, que nessa tela não existe, foi desenhada pelo script de captura com o título real de cada janela. Em outros sistemas a barra de título e as fontes mudam. Todas podem ser regeneradas com `python gerar_figuras.py`, que precisa de uma tela (real ou virtual, como o Xvfb).
+
+O roteiro do capítulo (os widgets apresentados um a um e os três gerenciadores de geometria, `pack`, `grid` e `place`) segue a ideia do tutorial de @sharma2019, que serviu de base às notas de aula que deram origem a este livro; o texto e o código foram reescritos.

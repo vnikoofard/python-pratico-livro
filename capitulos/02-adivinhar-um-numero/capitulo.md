@@ -541,3 +541,5 @@ Um jogo é um bom exercício para trabalhar com um assistente, porque as regras 
 ## Fontes dos dados e das figuras
 
 Este capítulo não usa dados externos. As Figuras [%s](#fig-c02-1) e [%s](#fig-c02-4) são fluxogramas e a [%s](#fig-c02-2) é um diagrama, todos desenhados com Matplotlib. As Figuras [%s](#fig-c02-3) e [%s](#fig-c02-5) vêm de simulações com o módulo `random`, com a semente 2026 (20 mil sorteios e 20 mil partidas por ponto, respectivamente). As partidas mostradas na [Seção 2.7](#sec-c02-7) e na [Seção 2.8](#sec-c02-8) são execuções reais dos programas da pasta `programas/`, com as sementes indicadas no texto. Todas as figuras podem ser regeneradas com `python gerar_figuras.py`.
+
+O jogo de adivinhar um número segue a ideia do primeiro jogo do livro de @sweigart2016 (cap. 3, "Guess the Number"); o texto e o código foram reescritos para este livro.
