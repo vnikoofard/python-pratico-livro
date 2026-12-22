@@ -307,13 +307,13 @@ html.dark .parte { color: var(--pp-creme); }
 
 /* ---- Capítulos: a saída de um programa (bloco ```text) se distingue do código,
    com o rótulo "saída", como no PDF (livro/latex/template.tex) ------------- */
-.myst-code-body:has(> code.language-text) {
+.myst-code-body:has(> pre > code.language-text) {
   background: #f6f7f9 !important;
   border-left: 3px solid var(--pp-cinza);
   position: relative;
   padding-top: 1.5rem !important;
 }
-.myst-code-body:has(> code.language-text)::before {
+.myst-code-body:has(> pre > code.language-text)::before {
   content: "saída";
   position: absolute;
   top: 0.3rem;
@@ -323,5 +323,5 @@ html.dark .parte { color: var(--pp-creme); }
   text-transform: uppercase;
   color: #6b778c;
 }
-html.dark .myst-code-body:has(> code.language-text) { background: #1a2236 !important; }
-html.dark .myst-code-body:has(> code.language-text)::before { color: var(--pp-cinza); }
+html.dark .myst-code-body:has(> pre > code.language-text) { background: #1a2236 !important; }
+html.dark .myst-code-body:has(> pre > code.language-text)::before { color: var(--pp-cinza); }
